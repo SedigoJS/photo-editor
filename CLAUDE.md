@@ -1,4 +1,4 @@
-# Manga Cleaner
+# Panel (manga cleaner)
 
 Android app (Kotlin, no AndroidX) for cleaning and redrawing manga pages for scanlation. The owner uses it on their own phone.
 
@@ -10,7 +10,8 @@ Android app (Kotlin, no AndroidX) for cleaning and redrawing manga pages for sca
 
 ## Layout
 - `app/src/main/java/app/mangacleaner/Engine.kt`: models, mask snapping, tiling. No Android imports.
-- `PageView.kt` painting and zoom. `MainActivity.kt` UI, load, undo, save.
+- `PageView.kt` painting and zoom. `MainActivity.kt` UI, load, undo/redo, export.
+- UI follows the owner's "panel." phone design with an amber-on-charcoal palette (their design was mint).
 - `fetch-models.sh`: pinned, checksummed models (not committed).
 
 ## Commands

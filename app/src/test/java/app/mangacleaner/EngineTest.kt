@@ -22,6 +22,16 @@ class EngineTest {
     }
 
     @Test
+    fun weakGuessesAreDropped() {
+        val w = 30
+        val score = FloatArray(w * w) { val x = it % w; val y = it / w
+            if (y in 2..6 && x in 2..6) 0.99f else if (y in 20..24 && x in 20..24) 0.7f else 0f }
+        val kept = keepConfident(score, w, w)
+        assertTrue(kept[4 * w + 4])
+        assertFalse(kept[22 * w + 22])
+    }
+
+    @Test
     fun outlineSnapKeepsThickStrokesAndIgnoresThinLines() {
         val w = 60
         val img = Img(w, w, IntArray(w * w) { val y = it / w; if (y in 20..29 || y == 45) -0x1000000 else -1 })

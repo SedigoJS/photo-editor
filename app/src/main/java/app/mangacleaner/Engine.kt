@@ -61,6 +61,39 @@ fun fillHoles(m: BooleanArray, w: Int, h: Int): BooleanArray {
 
 private infix fun BooleanArray.and(o: BooleanArray) = BooleanArray(size) { this[it] && o[it] }
 
+/**
+ * The detector also fires weakly on hair, glasses and clothing folds, while real lettering scores near 1.
+ * Keeps a blob only if at least a tenth of it is near-certain.
+ */
+fun keepConfident(score: FloatArray, w: Int, h: Int): BooleanArray {
+    val keep = BooleanArray(score.size)
+    val seen = BooleanArray(score.size)
+    val blob = IntArray(score.size)
+    for (start in score.indices) {
+        if (seen[start] || score[start] <= 0.3f) continue
+        var n = 0
+        var head = 0
+        var sure = 0
+        blob[n++] = start
+        seen[start] = true
+        while (head < n) {
+            val i = blob[head++]
+            if (score[i] > 0.95f) sure++
+            val x = i % w
+            val y = i / w
+            for (dy in -1..1) for (dx in -1..1) {
+                val nx = x + dx
+                val ny = y + dy
+                if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue
+                val j = ny * w + nx
+                if (!seen[j] && score[j] > 0.3f) { seen[j] = true; blob[n++] = j }
+            }
+        }
+        if (sure * 10 >= n) for (k in 0 until n) keep[blob[k]] = true
+    }
+    return keep
+}
+
 /** Rough swipe to lettering: keep the text pixels under it, with holes and halo. */
 fun snapText(stroke: BooleanArray, text: BooleanArray, w: Int, h: Int): BooleanArray {
     val near = morph(stroke, w, h, 10, true)
@@ -177,7 +210,7 @@ class Engine(private val models: File) : AutoCloseable {
         // Lettering taller than a tile is only recognised on the shrunken page.
         val whole = maxOf(img.w, img.h) / n.toFloat()
         if (whole > 1f) pass(0, 0, whole)
-        return BooleanArray(score.size) { score[it] > 0.3f }
+        return keepConfident(score, img.w, img.h)
     }
 
     /** Redraws the masked pixels in place. Every other pixel keeps its exact value. */

@@ -1,4 +1,4 @@
-# Manga Cleaner
+# Panel (manga cleaner)
 
 Android app that removes lettering from manga pages and redraws the art behind it. Everything runs on the phone.
 
@@ -9,8 +9,8 @@ Android app that removes lettering from manga pages and redraws the art behind i
    - **Smart** picks out the letters under the swipe.
    - **Outline** is for hollow sound effects with thick black outlines.
    - **Plain** marks exactly what you swipe. **Erase** removes marks.
-3. **Redraw marked areas**. Swipe leftovers and redraw again. **Undo** steps back. Hold **Original** to compare.
-4. **Save** (same size) or **Save 2x** (upscaled). Both are PNG, in `Pictures/MangaCleaner`.
+3. **Redraw marked areas**. Swipe leftovers and redraw again. **Undo** and redo step back and forth. **Hold to compare** shows the original.
+4. **Export** as PNG, original size or 2x upscaled, into `Pictures/Panel`.
 
 Only marked pixels change.
 
