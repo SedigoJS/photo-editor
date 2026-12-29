@@ -21,7 +21,8 @@ Needs JDK 17+, Gradle 8.14 and the Android SDK.
     ./fetch-models.sh        # about 320 MB
     gradle assembleDebug
 
-GitHub Actions also builds the APK on each push (artifact `manga-cleaner-apk`).
+GitHub Actions builds the APK on each push. With the `SIGNING_KEY` repository secret (the keystore, base64) it also publishes
+[the latest `panel.apk`](https://github.com/SedigoJS/photo-editor/releases/latest), which installs over the previous one.
 
 ## Models
 

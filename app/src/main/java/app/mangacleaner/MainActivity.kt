@@ -36,6 +36,7 @@ import java.io.File
 import java.util.concurrent.Executors
 
 private const val PICK = 1
+private const val LATEST = "https://github.com/SedigoJS/photo-editor/releases/latest"
 private const val MAX_PIXELS = 12_000_000
 
 private val BAR = Color.parseColor("#1D1A17")
@@ -163,6 +164,7 @@ class MainActivity : Activity() {
             setPadding(dp(16), 0, dp(8), 0)
         }
         top.addView(fileName, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        top.addView(button(R.drawable.ic_refresh_cw, null, "Check for updates") { updates() })
         lateinit var export: LinearLayout
         export = button(R.drawable.ic_arrow_down_to_line, "Export", "Export page", color = ON_ACCENT) { exportMenu(export) }
         export.background = pressable(shape(ACCENT))
@@ -438,6 +440,18 @@ class MainActivity : Activity() {
             remember(Step(undo = { apply(old, marked, -1) }, redo = { apply(new, cleared, 1) }))
             status.text = "Done. Hold to compare, or swipe leftovers and redraw again."
         }
+    }
+
+    // Opening the browser keeps the app free of internet permission: pages never leave the phone.
+    private fun updates() {
+        AlertDialog.Builder(this)
+            .setMessage("You have Panel ${BuildConfig.VERSION_NAME}, build ${BuildConfig.VERSION_CODE}.\n\nIf the download page shows a higher build, tap panel.apk there and install it over this app.")
+            .setPositiveButton("Open download page") { _, _ ->
+                runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(LATEST))) }
+                    .onFailure { status.text = "No browser found." }
+            }
+            .setNegativeButton("Close", null)
+            .show()
     }
 
     private fun exportMenu(anchor: View) {

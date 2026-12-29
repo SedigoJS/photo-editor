@@ -19,5 +19,9 @@ Android app (Kotlin, no AndroidX) for cleaning and redrawing manga pages for sca
 - `gradle testDebugUnitTest assembleDebug`
 - Set `SAMPLE_PAGE=/path/page.pgm` to also run the real models in the tests.
 
+## Releases
+- Every pushed build is published as release `build-N` (N = 100 + run number), signed with the `SIGNING_KEY` secret. The owner updates from it.
+- Never change the signing key: installed copies could no longer update.
+
 ## Rules
 - The repository is public: never commit manga pages or signing keys.

@@ -11,10 +11,21 @@ android {
         applicationId = "app.mangacleaner"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        // GitHub builds number themselves, so each one installs over the last.
+        versionCode = System.getenv("VERSION_CODE")?.toInt() ?: 3
+        versionName = "0.3"
         ndk { abiFilters += "arm64-v8a" }
     }
+    // One permanent key, kept out of this public repository, lets updates install over the old app.
+    System.getenv("KEYSTORE_FILE")?.let { path ->
+        signingConfigs.getByName("debug") {
+            storeFile = file(path)
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+    buildFeatures { buildConfig = true }
     androidResources { noCompress += "onnx" }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
