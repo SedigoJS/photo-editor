@@ -1,11 +1,9 @@
 # Handoff (2026-12-29)
 
-**Done:** v0.2. Owner's "panel." layout in amber/charcoal; Smart drops weak detector guesses (hair, glasses, clothes); redo and zoom buttons.
+**Done:** v0.3. Stable signing in CI through the `SIGNING_KEY` secret, releases `build-N`, "Check for updates" button. Removed ONNX Runtime's network permissions and telemetry, present in v0.1 and v0.2.
 
-**Verified:** unit tests pass with real models on a sample page. Screen rendered with Robolectric (temporary, not committed). APK builds.
+**Verified:** unit tests pass with real models; CI green; APK requests no permissions.
 
-**Not verified:** v0.2 has not run on a phone. Speed, memory, touch and export are untested there.
+**Not verified:** v0.3 on a phone. No release exists until the owner adds the secret.
 
-**Known limits:** Smart misses giant hollow sound effects and may skip lettering drawn on signs (use Outline or Plain). CI debug builds are signed with a new key each time, so uninstall before updating.
-
-**Next:** the owner tries v0.2 and reports false or missed marks.
+**Next:** owner adds `SIGNING_KEY`, re-runs the latest build, then installs `panel.apk` from Releases (uninstalling a GitHub-built copy one last time).
