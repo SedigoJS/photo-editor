@@ -85,7 +85,8 @@ class MainActivity : Activity() {
         button(top, "Save") { save(false) }
         button(top, "Save 2x") { save(true) }
 
-        status = TextView(this).apply { gravity = Gravity.CENTER; text = "Open a manga page to start." }
+        // A fixed height, so a longer message never resizes the page and resets the zoom.
+        status = TextView(this).apply { gravity = Gravity.CENTER; setLines(2); text = "Open a manga page to start." }
         root.addView(status, MATCH_PARENT, WRAP_CONTENT)
 
         view = PageView(this)
