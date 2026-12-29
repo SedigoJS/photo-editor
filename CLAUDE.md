@@ -24,4 +24,5 @@ Android app (Kotlin, no AndroidX) for cleaning and redrawing manga pages for sca
 - Never change the signing key: installed copies could no longer update.
 
 ## Rules
+- The app requests no permissions. ONNX Runtime ships telemetry on by default: keep the removals in the manifest, and check again after upgrading it.
 - The repository is public: never commit manga pages or signing keys.

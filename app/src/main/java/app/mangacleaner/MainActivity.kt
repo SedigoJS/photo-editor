@@ -16,6 +16,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.OpenableColumns
+import android.system.Os
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.TextUtils
@@ -78,6 +79,8 @@ class MainActivity : Activity() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
+        // Must be set before ONNX Runtime first loads.
+        Os.setenv("ORT_DISABLE_TELEMETRY", "1", true)
         engine = Engine(File(filesDir, "models"))
         build()
     }
